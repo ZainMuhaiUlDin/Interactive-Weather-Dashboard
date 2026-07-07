@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atmos Weather Dashboard</title>
+     <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+
+        <!-- Header -->
+
+        <header>
+            <div class="logo">
+                <h1>Atmos</h1>
+                <p>Weather Dashboard</p>
+            </div>
+            <div class="search">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Search city...">
+                <button class="search-btn">Search</button>
+            </div>
+            <div class="controls">
+                    <button class="location-btn">📍</button>
+                <div class="unit-toggle">
+                    <button class="active" data-unit="C">°C</button>
+                    <button data-unit="F">°F</button>
+                </div>
+                <button class="menu-btn"></button>
+            </div>
+        </header>
+
+        <!-- Sky Strip -->
+
+        <section class="sky-strip"></section>
+
+        <!-- Main Content -->
+        <main>
+
+            <section class="weather-card">
+
+                <div class="weather-header">
+                    <div>
+                        <h2 class="city-name">Lahore</h2>
+                        <p class="current-date">Sunday, July 5</p>
+                    </div>
+                    <img class="weather-icon" src="" alt="Weather Icon">
+                </div>
+
+                <div class="weather-body">
+                    <div>
+                        <h1 class="temperature">36°C</h1>
+                        <p class="feels-like">Feels like 39°C</p>
+                    </div>
+                    <div>
+                        <h3 class="condition">Clear Sky</h3>
+                    </div>
+                </div>
+
+                <p class="loading" style="display:none;">Loading...</p>
+
+            </section>
+
+            <aside class="fact-card">
+                <h3>Did You Know?</h3>
+                <p class="fact-text">Lightning is five times hotter than the Sun's surface.</p>
+            </aside>
+
+        </main>
+
+        <!-- Stats -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <h4>Humidity</h4>
+                <p class="stat-value humidity-value">68%</p>
+            </div>
+            <div class="stat-card">
+                <h4>Wind</h4>
+                <p class="stat-value wind-value">12 km/h</p>
+            </div>
+            <div class="stat-card">
+                <h4>Pressure</h4>
+                <p class="stat-value pressure-value">1015 hPa</p>
+            </div>
+            <div class="stat-card">
+                <h4>Visibility</h4>
+                <p class="stat-value visibility-value">10 km</p>
+            </div>
+
+        </section>
+
+        <!-- Forecast Section -->
+
+        <section class="forecast">
+            <h2>5-Day Forecast</h2>
+            <div class="forecast-cards"></div>
+        </section>
+
+        <!-- Last Searched Card -->
+
+        <aside class="last-search">
+            <h3>Last Searched</h3>
+            <p class="last-city">None</p>
+        </aside>
+
+        <!-- Footer -->
+        <footer>
+            <p>Atmos Weather Dashboard</p>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <p> Powered by OpenWeather API</p>
+        </footer>
+    </div>
+
+
+<script src="index.js"></script>
+</body>
+</html> 

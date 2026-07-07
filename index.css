@@ -1,0 +1,273 @@
+/* 1. Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* 2. CSS Variables */
+ :root{
+    --bg: #0D1117;
+    --surface: #151B23;
+    --border: #2A323C;
+    --text:#E6E9EF;
+    --muted: #8B94A3;
+    --accent: #E8B96A;
+
+    background:var(--bg);
+ }
+/* 3. Reset */
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    img{
+        display: block;
+        max-width: 100%;
+    }
+    button{
+        border:none;
+        background:none;
+        cursor: pointer;
+    }
+    input{
+        border: none;
+        outline: none;
+    }
+    a{
+        text-decoration: none;
+    }
+    ul{
+        list-style: none;
+    }
+
+/* 4. Body */
+    body{
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'inter',sans-serif;
+        min-height: 100vh;
+    }
+
+/* 5. Container */
+    .container{
+        width: 90%;
+        max-width: 1450px;
+        margin: auto;
+        padding: 20px;
+    }
+
+/* 6. Header */
+    header{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+    .logo h1{
+        font-family: 'Space Grotesk',sans-serif;
+        letter-spacing: 8px;
+        font-size: 30px;
+    }
+    .logo p{
+        color: var(--muted);
+        margin-top: 5px;
+        font-size: 13px;
+        text-transform: uppercase;
+    }
+    .search{
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 15px 20px;
+        border-radius: 12px;
+        width: 500px;
+    }
+    .search input{
+        flex: 1;
+        background: transparent;
+        color: white;
+        font-size: 16px;
+    }
+    .search input::placeholder{
+        color: var(--muted);
+    }
+    .shortcut{
+        columns: var(--muted);
+    }
+    .controls{
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+    .unit-toggle{
+        display: flex;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    .unit-toggle button{
+        padding: 12px 20px;
+        color: var(--text);
+    }
+    .unit-toggle button:first-child{
+        background-color: var(--accent);
+        color:black
+    }
+/* 7. Sky Strip */
+    .sky-strip{
+        height: 180px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+        background:linear-gradient(
+            90deg,
+            #17233d,
+            #3d4f8c,
+            #ff9f5a,
+            #0d1117
+        );
+        background-size: 300%;
+        animation: sky 12s linear infinite;
+    }
+    @keyframes sky {
+        0%{
+            background-position: left;
+        }
+        100%{
+            background-position: right;
+        }
+    }
+
+/* 8. Main Section */
+    main{
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+    .weather-card,.fact-card,.stat-card,.last-search,.forecast{
+        background:var(--surface);
+        border:1px solid var(--border);
+        border-radius:18px;
+        padding:25px;
+    }
+    .weather-header{
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 35px;
+    }
+    .weather-body{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    /* 9. Facts Card */
+    .temperature{
+        font-family: 'Space Grotesk';
+        font-size: 90px;
+        font-weight: bold;
+    }
+    .condition{
+        font-size: 32px;
+    }
+    .feels{
+        color: var(--muted);
+    }
+
+/* 10. Statistics */
+    .stats{
+        display: grid;
+        grid-template-columns: repeat(4,1fr);
+        gap: 20px;
+        margin: 20px 0;
+    }
+    .sts-card{
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+    .stat-value{
+        font-family: 'JetBrain Mono';
+        font-size: 28px;
+    }
+    .stat-title{
+        color: var(--muted);
+    }
+
+/* 11. Forecast */
+    .forecast-cards{
+        display: grid;
+        grid-template-columns: repeat(5,1fr);
+        gap: 20px;
+        margin-top: 20px;
+    }
+    .day{
+        text-align: center;
+    }
+
+/* 12. Last Search */
+    .last-search{
+        margin-top: 20px;
+    }
+    .last-search p{
+        color: var(--muted);
+    }
+
+/* 13. Footer */
+    footer{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 25px;
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+/* 14. Animations */
+    .weather-card:hover, .fact-card:hover, .stat-card:hover{
+        transform: translate(-4px);
+        transition: 3s;
+        border-color: var(--accent);
+    }
+    .search:hover{
+        border-color: var(--accent);
+    }
+    button:hover{
+        opacity: 0.85;
+    }
+
+/* 15. Responsive */
+
+    /* Tablet */
+    @media (max-width: 992px){
+        main{
+            grid-template-columns: 1fr;
+        }
+        .stats{
+            grid-template-columns: repeat(2,1fr);
+        }
+        .forecast-cards{
+            grid-template-columns: repeat(3,1fr);
+        }
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+        header{
+            flex-direction: column;
+            gap: 20px;
+        }
+        .search{
+            width: 100%;
+        }
+        .stats{
+            grid-template-columns: 1fr;
+        }
+        .forecast-cards{
+            grid-template-columns: repeat(2,1fr);
+        }
+        footer{
+            flex-direction: column;
+            gap: 15px;
+        }
+    }
